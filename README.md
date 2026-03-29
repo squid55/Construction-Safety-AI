@@ -1,7 +1,17 @@
-# 건설현장 추락사고 AI 감지 시스템 (아이디어)
+# 건설현장 추락사고 AI 감지 시스템
 
 ## 개요
 건설 현장에 카메라를 설치하고, AI로 **안전모/안전대 미착용**, **추락 동작**, **쓰러진 작업자**를 실시간 감지하여 사고를 예방하는 시스템.
+
+## Demo
+
+### 정상 자세 (Standing) - NORMAL
+![Standing](docs/pose_standing.png)
+*YOLOv8-Pose로 관절 17개 실시간 추적 (17.8 FPS, Jetson Orin Nano)*
+
+### 쓰러짐 감지 (Fallen) - WARNING
+![Fallen Warning](docs/pose_fallen_warning.png)
+*수평 자세 감지 → WARNING 알림 표시 (14.8 FPS)*
 
 ---
 
@@ -138,7 +148,10 @@ if 사람이 수평 자세 (머리와 발 높이 비슷) + 일정 시간 유지:
 ---
 
 ## 현재 상태
-아이디어 단계. 보유 장비(Jetson Orin Nano + IMX219)로 Phase 1부터 시작 가능.
+Phase 1 포즈 추정 기반 추락 감지 프로토타입 완료.
+- YOLOv8n-Pose TensorRT INT8 엔진 빌드 완료
+- 추락/쓰러짐 판단 로직 구현 완료
+- 실시간 웹 스트리밍 + 경고 표시 동작 확인
 
 ---
 
